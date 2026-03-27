@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Адаптация под мобильные устройства -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Контакты | Мир природы</title>
+
+    <!-- Подключение Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Общий фон страницы */
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* Заголовок страницы */
+        .page-title {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 40px;
+            font-weight: bold;
+            color: #2f5d3a;
+        }
+
+        /* Подзаголовок */
+        .page-text {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 35px auto;
+            font-size: 20px;
+            color: #555;
+        }
+
+        /* Карточка с контактами */
+        .contact-card {
+            background-color: white;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+            padding: 30px;
+            height: 100%;
+        }
+
+        /* Форма */
+        .form-card {
+            background-color: white;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+            padding: 30px;
+            height: 100%;
+        }
+
+        /* Картинка справа */
+        .nature-image {
+            width: 100%;
+            height: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+        }
+
+        /* Нижний блок */
+        .info-section {
+            background-color: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-top: 40px;
+            margin-bottom: 50px;
+        }
+
+        /* Подвал */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Основной контейнер -->
+    <div class="container">
+
+        <!-- Верхнее меню -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white rounded shadow-sm mt-3">
+            <div class="container-fluid">
+                <!-- Название сайта -->
+                <a class="navbar-brand fw-bold text-success" href="/">Мир природы</a>
+
+                <!-- Кнопка мобильного меню -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Пункты меню -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/blog">Блог</a>
+                        </li>
+                        <li class="nav-item">
+                            <!-- Текущая страница -->
+                            <a class="nav-link active" href="/contacts">Контакты</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Заголовок -->
+        <h1 class="page-title">Связаться с нами</h1>
+
+        <!-- Краткое описание -->
+        <p class="page-text">
+            Если у вас есть идеи, предложения или вы хотите поделиться красивыми природными местами,
+            напишите нам через форму ниже.
+        </p>
+
+        <!-- Основной блок: контакты + форма + изображение -->
+        <div class="row g-4">
+
+            <!-- Левая колонка: контакты -->
+            <div class="col-lg-4">
+                <div class="contact-card">
+                    <h3 class="text-success mb-4">Наши контакты</h3>
+
+                    <p><strong>Email:</strong> nature@example.com</p>
+                    <p><strong>Телефон:</strong> +49 123 456 78 90</p>
+                    <p><strong>Telegram:</strong> @nature_world</p>
+                    <p><strong>Адрес:</strong> Frankfurt am Main, Germany</p>
+
+                    <hr>
+
+                    <p class="mb-0">
+                        Мы любим природу, путешествия и красивые места.
+                        Будем рады вашим сообщениям и идеям.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Средняя колонка: форма -->
+            <div class="col-lg-4">
+                <div class="form-card">
+                    <h3 class="text-success mb-4">Форма обратной связи</h3>
+
+                    <!-- Пока форма учебная и никуда не отправляет данные -->
+                    <form>
+                        <!-- Поле имени -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Ваше имя</label>
+                            <input type="text" class="form-control" id="name" placeholder="Введите имя">
+                        </div>
+
+                        <!-- Поле email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Ваш email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Введите email">
+                        </div>
+
+                        <!-- Поле сообщения -->
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Сообщение</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="Введите сообщение"></textarea>
+                        </div>
+
+                        <!-- Кнопка -->
+                        <button type="submit" class="btn btn-success w-100">Отправить</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Правая колонка: картинка -->
+            <div class="col-lg-4">
+                <!-- Подставь сюда свою картинку из папки static -->
+                <img src="{{ url_for('static', filename='nature.png') }}" alt="Природа" class="nature-image">
+            </div>
+        </div>
+
+        <!-- Нижний информационный блок -->
+        <div class="info-section">
+            <h2 class="mb-3 text-success">Почему мы создали этот сайт?</h2>
+            <p>
+                Этот учебный сайт посвящён красоте природы и простым способам напомнить людям,
+                как важно беречь окружающий мир.
+            </p>
+            <p>
+                Даже небольшой проект может стать хорошей практикой в изучении Flask, HTML, CSS и Bootstrap,
+                а заодно показать красивую и полезную тему.
+            </p>
+        </div>
+
+        <!-- Подвал -->
+        <footer>
+            <p>© 2026 Мир природы | Контакты и обратная связь</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Адаптация страницы под телефоны и планшеты -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Мир природы</title>
+
+    <!-- Подключение Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Общий фон страницы */
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* Заголовок страницы */
+        .hero-title {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 42px;
+            font-weight: bold;
+            color: #2f5d3a;
+        }
+
+        /* Подзаголовок под главным названием */
+        .hero-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            font-size: 20px;
+            color: #555;
+        }
+
+        /* Ограничиваем высоту картинок в карусели */
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Секция с карточками */
+        .cards-section {
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        /* Чтобы все карточки были одной высоты */
+        .card {
+            height: 100%;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            border-radius: 12px;
+        }
+
+        /* Картинка внутри карточки */
+        .card img {
+            height: 220px;
+            object-fit: cover;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        /* Нижний блок с текстом */
+        .info-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+        }
+
+        /* Подвал страницы */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Контейнер Bootstrap.
+         Он делает отступы слева и справа, чтобы сайт не прилипал к краям -->
+    <div class="container">
+
+        <!-- Верхнее меню сайта -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white rounded shadow-sm mt-3">
+            <div class="container-fluid">
+                <!-- Название сайта -->
+                <a class="navbar-brand fw-bold text-success" href="/">Мир природы</a>
+
+                <!-- Кнопка для мобильного меню -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Пункты меню -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <!-- active можно оставить только на текущей странице -->
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/blog">Блог</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/contacts">Контакты</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Главный заголовок страницы -->
+        <h1 class="hero-title">Добро пожаловать в мир природы</h1>
+
+        <!-- Короткое описание сайта -->
+        <p class="hero-text">
+            Природа вдохновляет, успокаивает и напоминает о красоте нашей планеты.
+            На этом сайте вы найдёте красивые пейзажи, интересные факты и идеи для путешествий.
+        </p>
+
+        <!-- Карусель Bootstrap -->
+        <div id="natureCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+
+            <!-- Кнопки-индикаторы снизу -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#natureCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#natureCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#natureCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <!-- Слайды карусели -->
+            <div class="carousel-inner">
+
+                <!-- Первый слайд -->
+                <div class="carousel-item active">
+                    <!-- Для Flask лучше использовать url_for -->
+                    <img src="{{ url_for('static', filename='горы.jpg') }}" class="d-block w-100" alt="Горы">
+                </div>
+
+                <!-- Второй слайд -->
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='лес_.jpg') }}" class="d-block w-100" alt="Лес">
+                </div>
+
+                <!-- Третий слайд -->
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='океаны.jpg') }}" class="d-block w-100" alt="Океан">
+                </div>
+            </div>
+
+            <!-- Кнопка "назад" -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#natureCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Предыдущий</span>
+            </button>
+
+            <!-- Кнопка "вперед" -->
+            <button class="carousel-control-next" type="button" data-bs-target="#natureCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Следующий</span>
+            </button>
+        </div>
+
+        <!-- Блок с 3 карточками -->
+        <div class="row cards-section">
+
+            <!-- Карточка 1 -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='лес_.jpg') }}" class="card-img-top" alt="Леса">
+                    <div class="card-body">
+                        <h5 class="card-title">Леса</h5>
+                        <p class="card-text">
+                            Леса называют лёгкими планеты. Они очищают воздух, сохраняют влагу и служат домом
+                            для тысяч видов животных и растений.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='горы.jpg') }}" class="card-img-top" alt="Горы">
+                    <div class="card-body">
+                        <h5 class="card-title">Горы</h5>
+                        <p class="card-text">
+                            Горы поражают своей величественностью. Они дарят невероятные виды, чистый воздух
+                            и ощущение свободы.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='океаны.jpg') }}" class="card-img-top" alt="Океаны">
+                    <div class="card-body">
+                        <h5 class="card-title">Океаны</h5>
+                        <p class="card-text">
+                            Океаны покрывают большую часть Земли. Они влияют на климат, погоду и содержат
+                            огромный мир подводной жизни.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Информационный блок -->
+        <div class="info-section">
+            <h2 class="mb-3 text-success">Почему важно беречь природу?</h2>
+            <p>
+                Природа даёт нам чистый воздух, воду, пищу и ресурсы для жизни.
+                От состояния окружающей среды зависит здоровье людей и будущее следующих поколений.
+            </p>
+            <p>
+                Даже небольшие действия могут приносить пользу: сортировка мусора, экономия воды,
+                посадка деревьев и бережное отношение к животным.
+            </p>
+        </div>
+
+        <!-- Подвал -->
+        <footer>
+            <p>© 2026 Мир природы | Учебный проект на Flask и Bootstrap</p>
+        </footer>
+
+    </div>
+
+    <!-- Подключение JavaScript Bootstrap.
+         Нужно для работы меню на телефоне и карусели -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
